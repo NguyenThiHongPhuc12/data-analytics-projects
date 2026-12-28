@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyen Thi Hong Phuc | Operations & Data Analyst</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js for Interactive Case Study Visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0B0D10',
+                        charcoal: '#15181C',
+                        slateTeal: '#263234',
+                        iceMint: '#A6CED4',
+                        iceWhite: '#EEF3F4',
+                        deepNavy: '#3B4973',
+                        periwinkle: '#7985C3',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0D10;
+            color: #EEF3F4;
+        }
+        .bento-tile {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .bento-tile:hover {
+            transform: translateY(-2px);
+            border-color: rgba(166, 206, 212, 0.35);
+        }
+        .modal-enter {
+            animation: modalFadeIn 0.22s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.97) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0D10;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #263234;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-iceMint selection:text-obsidian min-h-screen">
+
+    <!-- Toast Notification -->
+    <div id="toast" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-iceMint text-obsidian px-4 py-3 rounded-xl shadow-2xl text-sm font-semibold border border-white/20">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-obsidian"></i>
+        <span id="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Main Bento Grid Container -->
+    <main class="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8 space-y-4">
+
+        <!-- ===================================================================== -->
+        <!-- TOP BENTO MATRIX                                                      -->
+        <!-- ===================================================================== -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 sm:gap-4 items-stretch">
+
+            <!-- LEFT RAIL (3 Columns on Desktop) -->
+            <div class="lg:col-span-3 flex flex-col gap-3.5 sm:gap-4">
+
+                <!-- Top-Left Dark Pill Tile (#15181C) -->
+                <div class="bg-charcoal bento-tile rounded-2xl px-5 py-4 flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <span class="relative flex h-2.5 w-2.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-iceMint opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-iceMint"></span>
+                        </span>
+                        <span class="font-mono text-xs font-semibold tracking-wider uppercase text-iceMint">Available Full-Time</span>
+                    </div>
+                    <span class="font-mono text-xs text-slate-400">HCMC, VN</span>
+                </div>
+
+                <!-- Mid-Left Tall Dark Tile (#15181C): Education & Certifications -->
+                <div class="bg-charcoal bento-tile rounded-2xl p-5 flex-1 flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex items-center gap-2 text-iceMint mb-3">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider">Education</span>
+                        </div>
+                        <h2 class="font-heading font-bold text-base text-iceWhite leading-snug">
+                            B.Sc. in Data Science
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-1">
+                            Ho Chi Minh City University of Transport
+                        </p>
+                        <div class="mt-3 flex items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-slateTeal text-iceMint font-mono text-xs font-bold">
+                                GPA: 3.24 / 4.00
+                            </span>
+                            <span class="font-mono text-[11px] text-slate-400">Grad: Jan 2027</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/10 pt-4">
+                        <div class="flex items-center gap-2 text-periwinkle mb-2.5">
+                            <i data-lucide="award" class="w-4 h-4"></i>
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider">Certifications</span>
+                        </div>
+                        <ul class="space-y-2 text-xs text-slate-300">
+                            <li class="flex items-start gap-2">
+                                <span class="text-iceMint mt-0.5">•</span>
+                                <span><strong>Data Analysis</strong> — MindX</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-iceMint mt-0.5">•</span>
+                                <span><strong>Databases & SQL</strong> — IBM / Coursera</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <span class="text-iceMint mt-0.5">•</span>
+                                <span><strong>Python Programming</strong> — freeCodeCamp</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Bottom-Left Deep Navy Tile (#3B4973): Location & Languages -->
+                <div class="bg-deepNavy bento-tile rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between text-iceWhite/80 mb-2">
+                        <span class="font-mono text-xs uppercase tracking-wider font-semibold">Base & Communication</span>
+                        <i data-lucide="globe" class="w-4 h-4 text-iceMint"></i>
+                    </div>
+                    <p class="font-heading font-bold text-sm text-iceWhite">
+                        Binh Thanh District, Ho Chi Minh City
+                    </p>
+                    <p class="text-xs text-iceWhite/80 mt-1">
+                        English (Work Communication & Documentation) • Vietnamese (Native)
+                    </p>
+                </div>
+            </div>
+
+            <!-- CENTER HERO & SKILLS COLUMN (5 Columns on Desktop) -->
+            <div class="lg:col-span-5 flex flex-col gap-3.5 sm:gap-4">
+
+                <!-- Large Ice Mint Hero Card (#A6CED4) featuring Portrait Photo -->
+                <div class="bg-iceMint text-obsidian bento-tile rounded-2xl p-5 sm:p-6 flex-1 flex flex-col justify-between relative overflow-hidden">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5">
+                        <!-- Portrait Frame with Upload Fallback -->
+                        <div class="relative group shrink-0">
+                            <div class="w-24 h-28 sm:w-28 sm:h-32 rounded-2xl overflow-hidden bg-obsidian shadow-lg ring-2 ring-obsidian/20">
+                                <img id="profile-photo"
+                                     src="hp.jpg"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/300x360/15181C/A6CED4?text=Hong+Phuc';"
+                                     alt="Nguyen Thi Hong Phuc"
+                                     class="w-full h-full object-cover object-center">
+                            </div>
+                            <label for="photo-upload" title="Change profile photo" class="cursor-pointer absolute -bottom-2 -right-2 bg-obsidian text-iceMint hover:bg-deepNavy hover:text-iceWhite p-1.5 rounded-xl shadow-md transition-colors flex items-center gap-1 text-[10px] font-mono">
+                                <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+                            </label>
+                            <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="previewProfilePhoto(event)">
+                        </div>
+
+                        <div class="space-y-1">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-obsidian/10 font-mono text-[11px] font-bold uppercase tracking-wider text-obsidian">
+                                Data & Business Analyst
+                            </span>
+                            <h1 class="font-heading text-2xl sm:text-3xl font-extrabold tracking-tight text-obsidian leading-tight">
+                                Nguyen Thi Hong Phuc
+                            </h1>
+                            <p class="text-xs sm:text-sm font-medium text-obsidian/80">
+                                Turning fragmented multi-source data into automated Power BI dashboards, predictive insights, and clear decisions.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Generalist Analyst Summary -->
+                    <p class="text-xs sm:text-sm text-obsidian/90 leading-relaxed my-4 bg-white/35 backdrop-blur-sm p-3.5 rounded-xl border border-obsidian/10">
+                        Final-year <strong>Data Science student</strong> (graduating January 2027) with hands-on analytics experience at <strong>DKSH Vietnam</strong>. Skilled in <strong>Power BI (DAX), SQL, Python, and Power Query</strong> to clean complex datasets, uncover performance trends, and deliver actionable insights that drive business decisions.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-2.5 pt-1">
+                        <a href="#projects" class="inline-flex items-center gap-2 bg-obsidian hover:bg-deepNavy text-iceWhite font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all shadow-sm">
+                            <span>View Case Studies</span>
+                            <i data-lucide="arrow-down-right" class="w-4 h-4 text-iceMint"></i>
+                        </a>
+                        <a href="https://github.com/NguyenThiHongPhuc12/data-analytics-projects" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-white/75 hover:bg-white text-obsidian font-heading font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl transition-all border border-obsidian/15">
+                            <i data-lucide="github" class="w-4 h-4"></i>
+                            <span>GitHub Repository</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom-Center Off-White Bright Tile (#EEF3F4): Core Analytics Stack -->
+                <div class="bg-iceWhite text-obsidian bento-tile rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold uppercase tracking-wider text-deepNavy">Core Technical Stack</span>
+                        <span class="font-mono text-[11px] text-slate-500">BI • ETL • SQL • Python</span>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <span class="px-2.5 py-1 rounded-lg bg-obsidian text-iceMint font-mono text-xs font-semibold">Power BI (DAX)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-deepNavy text-iceWhite font-mono text-xs font-semibold">Power Query</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slateTeal text-iceWhite font-mono text-xs font-semibold">SQL (CTEs, Window)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-obsidian/10 text-obsidian font-mono text-xs font-semibold">Python (pandas, scikit-learn)</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-obsidian/10 text-obsidian font-mono text-xs font-semibold">Excel Modeling</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-obsidian/10 text-obsidian font-mono text-xs font-semibold">Data QA & Validation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT RAIL (4 Columns on Desktop) -->
+            <div class="lg:col-span-4 flex flex-col gap-3.5 sm:gap-4">
+
+                <!-- Top-Right Deep Navy Header Strip (#3B4973) -->
+                <div class="bg-deepNavy bento-tile rounded-2xl px-5 py-3.5 flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-iceWhite">Internship Impact</span>
+                    <span class="px-2 py-0.5 rounded bg-iceMint/20 text-iceMint font-mono text-[11px] font-semibold">Jul – Sep 2026</span>
+                </div>
+
+                <!-- Upper-Right Deep Navy Feature Tile (#3B4973): DKSH Vietnam Experience -->
+                <div class="bg-deepNavy bento-tile rounded-2xl p-5 flex-1 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h3 class="font-heading font-bold text-base sm:text-lg text-iceWhite leading-snug">
+                                    Customer Service & Sales Admin Intern
+                                </h3>
+                                <p class="text-xs font-semibold text-iceMint mt-0.5">
+                                    DKSH Vietnam • Data Analytics Focus
+                                </p>
+                            </div>
+                            <div class="p-2 rounded-xl bg-white/10 text-iceMint shrink-0">
+                                <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+
+                        <ul class="mt-4 space-y-2.5 text-xs text-iceWhite/90 leading-relaxed">
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-iceMint shrink-0 mt-0.5"></i>
+                                <span>Built & maintained a <strong>Power BI dashboard</strong> tracking <strong>75 contracts</strong> at the 90% stage with scheduled refreshes.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-iceMint shrink-0 mt-0.5"></i>
+                                <span>Compared snapshots (27 Aug vs. 11 Sep): <strong>14/75 contracts (18.67%)</strong> reached 100%, surfacing owner bottlenecks.</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-iceMint shrink-0 mt-0.5"></i>
+                                <span>Consolidated Hanoi HQ & HCMC chemical compliance data, standardizing <strong>115+ columns</strong> via Power Query.</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Mini KPI Strip inside DKSH card -->
+                    <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/15">
+                        <div class="bg-obsidian/30 rounded-xl p-2 text-center">
+                            <span class="block font-mono font-bold text-sm text-iceMint">115+</span>
+                            <span class="text-[10px] text-iceWhite/75">Cols Unified</span>
+                        </div>
+                        <div class="bg-obsidian/30 rounded-xl p-2 text-center">
+                            <span class="block font-mono font-bold text-sm text-iceMint">75</span>
+                            <span class="text-[10px] text-iceWhite/75">Contracts</span>
+                        </div>
+                        <div class="bg-obsidian/30 rounded-xl p-2 text-center">
+                            <span class="block font-mono font-bold text-sm text-iceMint">18.67%</span>
+                            <span class="text-[10px] text-iceWhite/75">Closed Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mid-Right Dark Slate Teal Tile (#263234): Data Quality & Governance -->
+                <div class="bg-slateTeal bento-tile rounded-2xl p-4 flex items-center justify-between gap-3">
+                    <div>
+                        <span class="font-mono text-[11px] font-bold uppercase text-iceMint block">Data Quality & Governance</span>
+                        <p class="text-xs text-iceWhite/90 mt-0.5">
+                            Duplicate removal, schema alignment & missing-value validation across regional teams.
+                        </p>
+                    </div>
+                    <i data-lucide="shield-check" class="w-6 h-6 text-iceMint shrink-0"></i>
+                </div>
+
+                <!-- Bottom-Right Periwinkle Tile (#7985C3): Direct Contact & Quick Copy -->
+                <div class="bg-periwinkle text-obsidian bento-tile rounded-2xl p-5 flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="font-mono text-xs font-extrabold uppercase tracking-wider text-obsidian">Direct Contact</span>
+                        <span class="px-2 py-0.5 rounded-md bg-obsidian text-iceWhite font-mono text-[10px]">Fast Response</span>
+                    </div>
+
+                    <div class="space-y-2 mt-1">
+                        <button onclick="copyText('hongphuc.workplace@gmail.com', 'Email address')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-white/80 hover:bg-white text-obsidian text-xs font-semibold transition-all">
+                            <span class="flex items-center gap-2 truncate">
+                                <i data-lucide="mail" class="w-3.5 h-3.5 shrink-0"></i>
+                                <span class="truncate">hongphuc.workplace@gmail.com</span>
+                            </span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 opacity-70 shrink-0"></i>
+                        </button>
+
+                        <button onclick="copyText('+84 972 948 857', 'Phone number')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-obsidian text-iceWhite hover:bg-obsidian/90 text-xs font-semibold transition-all">
+                            <span class="flex items-center gap-2">
+                                <i data-lucide="phone" class="w-3.5 h-3.5 text-iceMint shrink-0"></i>
+                                <span>+84 972 948 857</span>
+                            </span>
+                            <i data-lucide="copy" class="w-3.5 h-3.5 text-iceMint shrink-0"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PROJECTS BENTO SECTION (Synced with GitHub Repository Folders)        -->
+        <!-- ===================================================================== -->
+        <section id="projects" class="pt-4 space-y-4">
+            <!-- Section Header Bar -->
+            <div class="bg-charcoal bento-tile rounded-2xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div>
+                    <span class="font-mono text-xs font-bold uppercase tracking-wider text-iceMint">Case Studies & Dashboards</span>
+                    <h2 class="font-heading text-xl sm:text-2xl font-bold text-iceWhite mt-0.5">
+                        Featured Analytics Projects
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects">
+                    <button onclick="filterProjects('all')" data-filter="all" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-heading font-bold transition-all bg-iceMint text-obsidian">
+                        All Projects (4)
+                    </button>
+                    <button onclick="filterProjects('ops')" data-filter="ops" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-heading font-semibold transition-all bg-obsidian text-slate-300 border border-white/10 hover:border-iceMint/40">
+                        Operations & Reporting
+                    </button>
+                    <button onclick="filterProjects('bi')" data-filter="bi" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-heading font-semibold transition-all bg-obsidian text-slate-300 border border-white/10 hover:border-iceMint/40">
+                        Power BI & Dashboards
+                    </button>
+                    <button onclick="filterProjects('ml')" data-filter="ml" class="filter-btn px-3.5 py-2 rounded-xl text-xs font-heading font-semibold transition-all bg-obsidian text-slate-300 border border-white/10 hover:border-iceMint/40">
+                        Python & ML
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bento Project Cards Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+                <!-- Dynamically Populated via JavaScript -->
+            </div>
+        </section>
+
+        <!-- Minimal Bento Footer -->
+        <footer class="bg-charcoal bento-tile rounded-2xl px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-iceMint"></span>
+                <span>© 2026 <strong class="text-iceWhite">Nguyen Thi Hong Phuc</strong> • Operations & Data Analyst</span>
+            </div>
+            <div class="flex items-center gap-4 font-mono">
+                <a href="https://github.com/NguyenThiHongPhuc12/data-analytics-projects" target="_blank" rel="noopener noreferrer" class="hover:text-iceMint transition-colors">GitHub</a>
+                <span>•</span>
+                <a href="mailto:hongphuc.workplace@gmail.com" class="hover:text-iceMint transition-colors">hongphuc.workplace@gmail.com</a>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- PROJECT CASE STUDY MODAL (Interactive Charts, KPIs, DAX/ML & Folders) -->
+    <!-- ===================================================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-obsidian/85 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-charcoal text-iceWhite rounded-2xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-iceMint/25 modal-enter flex flex-col">
+            <!-- Modal Header -->
+            <div class="sticky top-0 bg-charcoal/95 backdrop-blur-md px-5 sm:px-6 py-4 sm:py-5 border-b border-white/10 flex items-start justify-between gap-4 z-20">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span id="modal-category" class="inline-block font-mono text-xs font-semibold text-iceMint uppercase tracking-wider">Category</span>
+                        <span id="modal-date" class="inline-block font-mono text-[11px] text-slate-400">• Date</span>
+                    </div>
+                    <h3 id="modal-title" class="font-heading text-lg sm:text-2xl font-bold text-iceWhite leading-snug">Project Title</h3>
+                </div>
+                <button onclick="closeModal()" aria-label="Close modal" class="p-2 rounded-xl text-slate-400 hover:text-iceWhite hover:bg-white/10 transition-colors shrink-0">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-5 sm:p-6 space-y-5">
+                <!-- Highlighted Metrics Strip -->
+                <div id="modal-metrics-row" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+                <!-- Interactive Chart & Technical Breakdown Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                    <!-- Interactive Chart Container (7 Cols) -->
+                    <div class="lg:col-span-7 bg-obsidian/80 p-4 sm:p-5 rounded-xl border border-white/10 flex flex-col justify-between">
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-wider text-iceMint block">Interactive Visual Summary</span>
+                                <h4 id="modal-chart-title" class="font-heading font-bold text-sm text-iceWhite">Chart Title</h4>
+                            </div>
+                            <span id="modal-chart-badge" class="px-2 py-0.5 rounded bg-slateTeal text-iceMint font-mono text-[10px]">Chart.js</span>
+                        </div>
+                        <div class="relative w-full h-56 sm:h-64">
+                            <canvas id="modal-chart-canvas"></canvas>
+                        </div>
+                        <p id="modal-chart-caption" class="text-[11px] text-slate-400 mt-3 pt-2.5 border-t border-white/5 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Methodology / DAX / ML Specs (5 Cols) -->
+                    <div class="lg:col-span-5 bg-obsidian/80 p-4 sm:p-5 rounded-xl border border-white/10 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-2 font-mono text-xs font-bold text-periwinkle uppercase mb-3">
+                                <i data-lucide="code-2" class="w-4 h-4"></i>
+                                <span id="modal-tech-header">Technical Implementation</span>
+                            </div>
+                            <ul id="modal-tech-list" class="space-y-2.5 text-xs text-slate-300 leading-relaxed"></ul>
+                        </div>
+
+                        <div class="mt-4 pt-3 border-t border-white/10">
+                            <span class="block font-mono text-[10px] font-semibold uppercase text-slate-400 mb-2">Tools & Stack</span>
+                            <div id="modal-tools" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Optional ML Model Comparison Table (Shown for Churn Project) -->
+                <div id="modal-table-container" class="hidden bg-obsidian/80 p-4 sm:p-5 rounded-xl border border-white/10 overflow-x-auto">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="font-mono text-xs font-bold text-iceMint uppercase">Classification Model Benchmark (Before vs. After SMOTE)</span>
+                        <span class="font-mono text-[11px] text-slate-400">Test Set: 3,000 rows</span>
+                    </div>
+                    <table class="w-full text-left border-collapse font-mono text-xs">
+                        <thead>
+                            <tr class="border-b border-white/15 text-slate-400">
+                                <th class="py-2 pr-3">Model</th>
+                                <th class="py-2 px-3">Precision</th>
+                                <th class="py-2 px-3">Recall</th>
+                                <th class="py-2 px-3">F1-Score</th>
+                                <th class="py-2 pl-3">Accuracy</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal-table-body" class="divide-y divide-white/5 text-slate-200"></tbody>
+                    </table>
+                </div>
+
+                <!-- Problem - Insights - Actionable Recommendations -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+                    <div class="bg-obsidian/70 p-4 rounded-xl border border-white/5">
+                        <div class="flex items-center gap-2 font-mono text-xs font-bold text-periwinkle uppercase mb-2">
+                            <span class="w-2 h-2 rounded-full bg-periwinkle"></span>
+                            01. Business Problem
+                        </div>
+                        <p id="modal-problem" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="bg-obsidian/70 p-4 rounded-xl border border-white/5">
+                        <div class="flex items-center gap-2 font-mono text-xs font-bold text-iceMint uppercase mb-2">
+                            <span class="w-2 h-2 rounded-full bg-iceMint"></span>
+                            02. Key Analytical Insights
+                        </div>
+                        <p id="modal-action" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+                    </div>
+
+                    <div class="bg-slateTeal/60 p-4 rounded-xl border border-iceMint/25">
+                        <div class="flex items-center gap-2 font-mono text-xs font-bold text-iceWhite uppercase mb-2">
+                            <span class="w-2 h-2 rounded-full bg-iceWhite"></span>
+                            03. Recommendations
+                        </div>
+                        <p id="modal-result" class="text-xs sm:text-sm text-iceWhite leading-relaxed"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal Footer with Direct Folder & Repo Links -->
+            <div class="sticky bottom-0 bg-charcoal/95 backdrop-blur-md px-5 sm:px-6 py-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 z-20">
+                <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:bg-white/10 transition-colors">
+                    Close Case Study
+                </button>
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <a id="modal-folder-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-iceMint hover:bg-iceWhite text-obsidian text-xs sm:text-sm font-heading font-bold px-4 py-2.5 rounded-xl transition-colors">
+                        <i data-lucide="folder-git-2" class="w-4 h-4"></i>
+                        <span id="modal-folder-label">Open Project Folder on GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        let activeChartInstance = null;
+
+        // Synced directly with NguyenThiHongPhuc12/data-analytics-projects repository folders
+        const projectsData = [
+            {
+                id: 'dksh-operations',
+                categories: ['ops', 'bi'],
+                cardTheme: 'bg-slateTeal text-iceWhite bento-tile',
+                badgeStyle: 'bg-iceMint text-obsidian',
+                categoryLabel: 'Operations & Power BI',
+                dateLabel: 'Jul 2026 – Sep 2026 • DKSH Vietnam',
+                title: 'Contract Status Tracking & Compliance Consolidation',
+                githubFolderUrl: 'https://github.com/NguyenThiHongPhuc12/data-analytics-projects',
+                githubFolderLabel: 'View GitHub Portfolio',
+                metrics: [
+                    { label: 'Contracts Tracked', value: '75 (90% Stage)' },
+                    { label: '100% Completed', value: '14 (18.67%)' },
+                    { label: 'Columns Unified', value: '115+ Fields' },
+                    { label: 'Refresh Mode', value: 'Scheduled BI' }
+                ],
+                summary: 'Built an automated Power BI dashboard tracking 75 contracts at the 90% milestone across snapshots (Aug 27 vs. Sep 11), quantifying an 18.67% completion lift while standardizing 115+ columns across Hanoi HQ and HCMC branch chemical compliance datasets.',
+                tools: ['Power BI', 'DAX', 'Power Query', 'Excel', 'Data Validation'],
+                techHeader: 'Data Engineering & Reporting Pipeline',
+                techSpecs: [
+                    '<strong>Automated Scheduled Refresh:</strong> Replaced manual Excel status tracking for 75 late-stage contracts with live Power BI reporting.',
+                    '<strong>Snapshot Delta Tracking:</strong> Built DAX measures comparing 27 Aug vs. 11 Sep states, isolating 14 closed contracts (18.67%) and pending bottlenecks by sales owner.',
+                    '<strong>115+ Column Standardization:</strong> Merged chemical compliance records between Hanoi HQ and HCMC branch via Power Query, resolving duplicates, gaps, and schema mismatches.'
+                ],
+                chartTitle: 'Contract Pipeline Progression (27 Aug vs. 11 Sep Snapshot)',
+                chartBadge: 'Operations KPI',
+                chartCaption: '14 out of 75 contracts (18.67%) progressed from 90% to 100% completion within 15 days, enabling targeted follow-up on the remaining 61 pending contracts.',
+                chartConfig: {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Reached 100% Completed (14)', 'Pending at 90% Stage (61)'],
+                        datasets: [{
+                            data: [14, 61],
+                            backgroundColor: ['#A6CED4', '#3B4973'],
+                            borderColor: '#0B0D10',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#EEF3F4', font: { family: 'JetBrains Mono', size: 11 } } }
+                        }
+                    }
+                },
+                problem: 'Operational teams relied on manual Excel consolidation across Hanoi HQ and HCMC branches, causing schema mismatches across 115+ columns and delayed visibility into pending 90%-stage contracts.',
+                action: 'Unified multi-source files via Power Query with automated duplicate/missing-value validation and launched a scheduled-refresh Power BI dashboard comparing Aug 27 and Sep 11 snapshots.',
+                result: 'Delivered real-time owner-level accountability, tracked an 18.67% contract closure rate (14/75 contracts), and established a clean, standardized compliance dataset.'
+            },
+            {
+                id: 'tiktok-creators',
+                categories: ['bi'],
+                cardTheme: 'bg-charcoal text-iceWhite bento-tile',
+                badgeStyle: 'bg-deepNavy text-iceMint',
+                categoryLabel: 'Power BI • Creator Analytics',
+                dateLabel: 'project-1-tiktok-dashboard • 1,000 Creators',
+                title: 'TikTok Engagement & Creator Performance Dashboard',
+                githubFolderUrl: 'https://github.com/NguyenThiHongPhuc12/data-analytics-projects/tree/main/project-1-tiktok-dashboard',
+                githubFolderLabel: 'Open project-1-tiktok-dashboard',
+                metrics: [
+                    { label: 'Total Creators', value: '1,000' },
+                    { label: 'Avg Views', value: '3.70M' },
+                    { label: 'Avg Eng. Rate', value: '1.08%' },
+                    { label: 'High Eng. Pool', value: '694 Creators' }
+                ],
+                summary: 'Analyzed 1,000 TikTok creators (3.70M avg views, 7.05M avg followers) in Power BI to optimize TikTok Shop creator selection. Proved Micro creators achieve 30.29% avg engagement rate vs. 0.12% for Mega creators, identifying 694 high-engagement candidates.',
+                tools: ['Power BI', 'DAX Measures', 'Calculated Columns', 'Tier Segmentation'],
+                techHeader: 'DAX Measures & Calculated Columns',
+                techSpecs: [
+                    '<strong>Engagement Rate Formula:</strong> Calculated true interaction density via (Likes + Comments + Shares) / Followers rather than vanity view counts.',
+                    '<strong>Creator Tier Segmentation:</strong> Categorized 1,000 accounts into <em>Micro</em> (&lt;100K: 27), <em>Macro</em> (100K–1M: 159), and <em>Mega</em> (&gt;1M: 814).',
+                    '<strong>Engagement Level Tagging:</strong> Classified accounts into High (694), Medium, and Low tiers with interactive slicers for Follower Range and Creator Tier.'
+                ],
+                chartTitle: 'Average Engagement Rate (%) by Creator Tier',
+                chartBadge: 'Power BI Insight',
+                chartCaption: 'Micro creators (27 accounts, 27.05K avg followers) generate a 30.29% engagement rate—over 250x higher than Mega creators (814 accounts, 0.12% engagement rate).',
+                chartConfig: {
+                    type: 'bar',
+                    data: {
+                        labels: ['Micro (<100K • n=27)', 'Macro (100K–1M • n=159)', 'Mega (>1M • n=814)'],
+                        datasets: [{
+                            label: 'Avg Engagement Rate (%)',
+                            data: [30.29, 1.01, 0.12],
+                            backgroundColor: ['#A6CED4', '#7985C3', '#3B4973'],
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false }
+                        },
+                        scales: {
+                            y: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#A6CED4', font: { family: 'JetBrains Mono', size: 11 } } },
+                            x: { grid: { display: false }, ticks: { color: '#EEF3F4', font: { family: 'Inter', size: 11 } } }
+                        }
+                    }
+                },
+                problem: 'TikTok Shop campaign teams risked overspending on Mega creators (>1M followers) whose massive reach (8.55M avg followers) masked shallow engagement (0.12% rate, mostly passive likes).',
+                action: 'Engineered normalized Engagement Rate metrics and segmented 1,000 creators by follower tiers and engagement composition (likes vs. comments & shares) in Power BI.',
+                result: 'Prioritize the 27 High-Engagement Micro creators (30.29% ER, strong comment/share depth) for affiliate & conversion seeding; use Macro (1.01% ER) for hybrid campaigns and Mega strictly for brand awareness.'
+            },
+            {
+                id: 'digital-ads',
+                categories: ['bi', 'ops'],
+                cardTheme: 'bg-charcoal text-iceWhite bento-tile',
+                badgeStyle: 'bg-periwinkle text-obsidian',
+                categoryLabel: 'Python & Power BI • Marketing ROI',
+                dateLabel: 'project-3-digital-advertising-analysis',
+                title: 'Digital Advertising Performance Optimization',
+                githubFolderUrl: 'https://github.com/NguyenThiHongPhuc12/data-analytics-projects/tree/main/project-3-digital-advertising-analysis',
+                githubFolderLabel: 'Open project-3-digital-advertising-analysis',
+                metrics: [
+                    { label: 'Total Ad Spend', value: '$11.11M' },
+                    { label: 'Total Revenue', value: '$54.18M' },
+                    { label: 'Average ROAS', value: '6.45x' },
+                    { label: 'Avg Conv. Rate', value: '5.00%' }
+                ],
+                summary: 'Evaluated $11.11M ad spend generating $54.18M revenue (6.45 ROAS) across 3 platforms, 7 global markets, and 5 industries. Identified Search campaigns (~91K conversions, 3.9% CTR) and EdTech (6.8 ROI) as top performers while flagging USA spend inefficiency.',
+                tools: ['Python', 'Power BI', 'ROAS & CPA Modeling', 'Geo-Industry Analysis'],
+                techHeader: 'Multi-Dimensional Attribution Breakdown',
+                techSpecs: [
+                    '<strong>Platform Spend Split:</strong> Audited $6.35M Google Ads (57.16%), $2.65M TikTok Ads (23.89%), and $2.11M Meta Ads (18.96%).',
+                    '<strong>Funnel Efficiency Audit:</strong> Benchmarked CTR, CPC ($1.57 avg), Conversion Rate (5%), and ROAS (6.45) across Search, Shopping, Video, and Display.',
+                    '<strong>Geo & Vertical Matrix:</strong> Cross-analyzed 7 countries (UAE, Australia, India, Canada ~$7.9M rev vs. USA $7.2M) and 5 industries (EdTech 6.8 ROI top).'
+                ],
+                chartTitle: 'Ad Spend Allocation ($M) by Advertising Platform',
+                chartBadge: '$11.11M Total',
+                chartCaption: 'Google Ads captures 57.16% ($6.35M) of budget and drives highest conversions; TikTok Ads achieves lowest CPC and strong CTR (~4.62%) but lags in final conversion.',
+                chartConfig: {
+                    type: 'bar',
+                    data: {
+                        labels: ['Google Ads (57.16%)', 'TikTok Ads (23.89%)', 'Meta Ads (18.96%)'],
+                        datasets: [{
+                            label: 'Ad Spend ($ Millions)',
+                            data: [6.35, 2.65, 2.11],
+                            backgroundColor: ['#A6CED4', '#7985C3', '#3B4973'],
+                            borderRadius: 8
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            x: { grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#A6CED4', font: { family: 'JetBrains Mono', size: 11 } } },
+                            y: { grid: { display: false }, ticks: { color: '#EEF3F4', font: { family: 'Inter', size: 11 } } }
+                        }
+                    }
+                },
+                problem: 'Cross-border marketing spend ($11.11M) lacked unified visibility into why high-click channels (TikTok) and high-spend markets (USA at $1.72M spend) underperformed in revenue.',
+                action: 'Cleaned campaign logs in Python and built a 3-page Power BI executive dashboard dissecting Platform, Campaign Type, Country, and Industry ROI.',
+                result: 'Recommended scaling Google Search (~91K conversions) and EdTech/SaaS verticals (6.8 & 6.6 ROI), optimizing TikTok landing-page conversion, and restructuring USA audience targeting.'
+            },
+            {
+                id: 'banking-churn',
+                categories: ['ml'],
+                cardTheme: 'bg-slateTeal text-iceWhite bento-tile',
+                badgeStyle: 'bg-iceMint text-obsidian',
+                categoryLabel: 'Python • Machine Learning (SMOTE)',
+                dateLabel: 'project-2-bank-churn-analysis • 10,000 Rows',
+                title: 'Banking Customer Churn Predictive Analytics',
+                githubFolderUrl: 'https://github.com/NguyenThiHongPhuc12/data-analytics-projects/tree/main/project-2-bank-churn-analysis',
+                githubFolderLabel: 'Open project-2-bank-churn-analysis',
+                metrics: [
+                    { label: 'Customer Base', value: '10,000' },
+                    { label: 'Churn Rate', value: '20.37% (2,037)' },
+                    { label: 'Best F1-Score', value: '0.62 (XGBoost)' },
+                    { label: 'Model Accuracy', value: '86.0%' }
+                ],
+                summary: 'Analyzed 10,000 multinational bank customers (7,963 retained vs. 2,037 churned) to uncover churn drivers and predict attrition. Applied SMOTE oversampling across 4 classifiers, with XGBoost + SMOTE achieving 0.62 F1-score and 86% accuracy.',
+                tools: ['Python', 'pandas', 'scikit-learn', 'XGBoost', 'SMOTE', 'EDA'],
+                techHeader: 'EDA & Imbalanced Classification Pipeline',
+                techSpecs: [
+                    '<strong>Class Imbalance Handling:</strong> Addressed 79.63% vs. 20.37% target skew using SMOTE oversampling, lifting minority-class Recall from 20–47% up to 54–69%.',
+                    '<strong>Behavioral EDA Findings:</strong> Discovered churners hold higher balances ($91.1K vs. $72.7K), are older (~45 vs. ~37 yrs), and cluster in Germany (32.44% churn rate).',
+                    '<strong>4-Model Benchmark:</strong> Evaluated Logistic Regression, Decision Tree, Random Forest, and XGBoost before and after SMOTE.'
+                ],
+                chartTitle: 'Model F1-Score Comparison: No Resampling vs. SMOTE',
+                chartBadge: 'XGBoost 0.62 F1',
+                chartCaption: 'SMOTE oversampling substantially improved minority-class churn detection across all 4 algorithms, with XGBoost + SMOTE leading at 0.62 F1-score (0.68 Precision, 0.56 Recall, 0.86 Accuracy).',
+                chartConfig: {
+                    type: 'bar',
+                    data: {
+                        labels: ['XGBoost', 'Random Forest', 'Decision Tree', 'Logistic Reg.'],
+                        datasets: [
+                            {
+                                label: 'No Resampling (F1)',
+                                data: [0.55, 0.56, 0.52, 0.29],
+                                backgroundColor: '#3B4973',
+                                borderRadius: 6
+                            },
+                            {
+                                label: 'With SMOTE (F1)',
+                                data: [0.62, 0.59, 0.49, 0.48],
+                                backgroundColor: '#A6CED4',
+                                borderRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'bottom', labels: { color: '#EEF3F4', font: { family: 'JetBrains Mono', size: 11 } } }
+                        },
+                        scales: {
+                            y: { min: 0, max: 0.8, grid: { color: 'rgba(255,255,255,0.06)' }, ticks: { color: '#A6CED4', font: { family: 'JetBrains Mono', size: 11 } } },
+                            x: { grid: { display: false }, ticks: { color: '#EEF3F4', font: { family: 'Inter', size: 11 } } }
+                        }
+                    }
+                },
+                modelTable: [
+                    { model: 'XGBClassifier + SMOTE', precision: '0.68', recall: '0.56', f1: '0.62', acc: '0.86', highlight: true },
+                    { model: 'Random Forest + SMOTE', precision: '0.60', recall: '0.58', f1: '0.59', acc: '0.84', highlight: false },
+                    { model: 'Random Forest (Base)', precision: '0.77', recall: '0.45', f1: '0.56', acc: '0.86', highlight: false },
+                    { model: 'XGBClassifier (Base)', precision: '0.68', recall: '0.47', f1: '0.55', acc: '0.85', highlight: false },
+                    { model: 'Decision Tree + SMOTE', precision: '0.44', recall: '0.54', f1: '0.49', acc: '0.77', highlight: false },
+                    { model: 'Logistic Regression + SMOTE', precision: '0.37', recall: '0.69', f1: '0.48', acc: '0.70', highlight: false }
+                ],
+                problem: 'Bank ABC faced a 20.37% customer churn rate (2,037 lost accounts), where baseline models suffered from class imbalance and missed high-value customers before departure.',
+                action: 'Performed statistical EDA across 11 features (credit score, geography, age, balance, active status) and trained 4 classification models with SMOTE oversampling.',
+                result: 'Deployed XGBoost + SMOTE (0.62 F1) to flag high-risk accounts; recommended proactive retention outreach for high-balance ($91K+) customers, Germany-focused campaigns, and credit-card cross-selling for inactive members.'
+            }
+        ];
+
+        // Render Bento Project Cards
+        function renderProjects(filter = 'all') {
+            const grid = document.getElementById('projects-grid');
+            const filtered = filter === 'all'
+                ? projectsData
+                : projectsData.filter(p => p.categories.includes(filter));
+
+            grid.innerHTML = filtered.map(project => `
+                <article class="${project.cardTheme} rounded-2xl p-6 flex flex-col justify-between group">
+                    <div>
+                        <!-- Top Category Tag & GitHub Folder Icon -->
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold ${project.badgeStyle}">
+                                ${project.categoryLabel}
+                            </span>
+                            <a href="${project.githubFolderUrl}" target="_blank" rel="noopener noreferrer" title="${project.githubFolderLabel}" class="p-2 rounded-xl bg-white/5 hover:bg-iceMint hover:text-obsidian text-slate-300 transition-colors">
+                                <i data-lucide="github" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+
+                        <span class="block font-mono text-[11px] text-slate-400 mb-1">${project.dateLabel}</span>
+
+                        <!-- Project Title -->
+                        <h3 class="font-heading text-lg sm:text-xl font-bold text-iceWhite group-hover:text-iceMint transition-colors leading-snug">
+                            ${project.title}
+                        </h3>
+
+                        <!-- Key Metrics Strip (4 KPIs) -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 my-4 p-3 rounded-xl bg-obsidian/55 border border-white/5">
+                            ${project.metrics.map(m => `
+                                <div>
+                                    <span class="block font-mono text-[10px] text-slate-400 uppercase truncate">${m.label}</span>
+                                    <span class="font-mono text-xs font-bold text-iceMint mt-0.5 block truncate">${m.value}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+
+                        <!-- Summary -->
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            ${project.summary}
+                        </p>
+                    </div>
+
+                    <div class="mt-6 pt-4 border-t border-white/10">
+                        <!-- Tools Pills -->
+                        <div class="flex flex-wrap gap-1.5 mb-4">
+                            ${project.tools.map(tool => `
+                                <span class="px-2 py-0.5 rounded-md bg-obsidian/70 border border-white/10 font-mono text-[11px] text-slate-300">
+                                    ${tool}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <!-- Case Study Modal Trigger -->
+                        <button onclick="openModal('${project.id}')" class="w-full py-2.5 px-4 rounded-xl bg-white/5 hover:bg-iceMint hover:text-obsidian text-iceMint font-heading font-bold text-xs flex items-center justify-center gap-1.5 transition-all">
+                            <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                            <span>Explore Interactive Chart & Case Study</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Open Project Case Study Modal with Dynamic Chart.js Rendering
+        function openModal(id) {
+            const project = projectsData.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modal-category').textContent = project.categoryLabel;
+            document.getElementById('modal-date').textContent = `• ${project.dateLabel}`;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-problem').textContent = project.problem;
+            document.getElementById('modal-action').textContent = project.action;
+            document.getElementById('modal-result').textContent = project.result;
+
+            // Chart Metadata
+            document.getElementById('modal-chart-title').textContent = project.chartTitle;
+            document.getElementById('modal-chart-badge').textContent = project.chartBadge;
+            document.getElementById('modal-chart-caption').textContent = project.chartCaption;
+
+            // Technical Specs
+            document.getElementById('modal-tech-header').textContent = project.techHeader;
+            document.getElementById('modal-tech-list').innerHTML = project.techSpecs.map(spec => `
+                <li class="flex items-start gap-2">
+                    <i data-lucide="check-circle-2" class="w-4 h-4 text-iceMint shrink-0 mt-0.5"></i>
+                    <span>${spec}</span>
+                </li>
+            `).join('');
+
+            // GitHub Folder Link
+            const folderLink = document.getElementById('modal-folder-link');
+            folderLink.href = project.githubFolderUrl;
+            document.getElementById('modal-folder-label').textContent = project.githubFolderLabel;
+
+            // KPI Metrics Row
+            document.getElementById('modal-metrics-row').innerHTML = project.metrics.map(m => `
+                <div class="bg-obsidian/80 border border-white/10 rounded-xl p-3">
+                    <span class="block font-mono text-[10px] uppercase text-slate-400">${m.label}</span>
+                    <span class="font-mono text-sm font-bold text-iceMint mt-0.5 block">${m.value}</span>
+                </div>
+            `).join('');
+
+            // Tools Badges
+            document.getElementById('modal-tools').innerHTML = project.tools.map(t => `
+                <span class="px-2.5 py-1 rounded-lg bg-obsidian border border-white/10 font-mono text-[11px] text-iceWhite">
+                    ${t}
+                </span>
+            `).join('');
+
+            // Optional ML Benchmark Table (for Churn project)
+            const tableContainer = document.getElementById('modal-table-container');
+            if (project.modelTable) {
+                tableContainer.classList.remove('hidden');
+                document.getElementById('modal-table-body').innerHTML = project.modelTable.map(row => `
+                    <tr class="${row.highlight ? 'bg-iceMint/15 text-iceWhite font-bold' : ''}">
+                        <td class="py-2 pr-3">${row.model}</td>
+                        <td class="py-2 px-3">${row.precision}</td>
+                        <td class="py-2 px-3">${row.recall}</td>
+                        <td class="py-2 px-3 text-iceMint">${row.f1}</td>
+                        <td class="py-2 pl-3">${row.acc}</td>
+                    </tr>
+                `).join('');
+            } else {
+                tableContainer.classList.add('hidden');
+            }
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // Render Chart.js instance
+            if (activeChartInstance) {
+                activeChartInstance.destroy();
+            }
+            if (window.Chart) {
+                const ctx = document.getElementById('modal-chart-canvas').getContext('2d');
+                activeChartInstance = new Chart(ctx, project.chartConfig);
+            }
+        }
+
+        // Category Filter Handler
+        function filterProjects(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-heading font-bold transition-all bg-iceMint text-obsidian';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs font-heading font-semibold transition-all bg-obsidian text-slate-300 border border-white/10 hover:border-iceMint/40';
+                }
+            });
+            renderProjects(category);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            if (activeChartInstance) {
+                activeChartInstance.destroy();
+                activeChartInstance = null;
+            }
+        }
+
+        // Close modal on backdrop click or Escape key
+        document.getElementById('project-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'project-modal') closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Live Portrait Preview Uploader
+        function previewProfilePhoto(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('profile-photo').src = e.target.result;
+                showToast('Portrait photo updated!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Copy Contact Info with Toast Notification
+        function copyText(text, label) {
+            const textArea = document.createElement('textarea');
+            textArea.value = text;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast(`${label} copied: ${text}`);
+            } catch (err) {
+                showToast(`Unable to copy ${label}`);
+            }
+            document.body.removeChild(textArea);
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(window.toastTimeout);
+            window.toastTimeout = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 3000);
+        }
+
+        // Initialize Page
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProjects('all');
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+</html>
